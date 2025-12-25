@@ -1,0 +1,10 @@
+streamlit
+spacy
+scikit-learn
+pandas
+PyMuPDF
+python-docx
+matplotlib
+fpdf
+openai
+plotly

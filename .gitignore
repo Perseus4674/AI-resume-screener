@@ -1,0 +1,7 @@
+.# Environment and secrets
+.env
+resume_results.db
+__pycache__/
+*.pyc
+.streamlit/
+venv/
