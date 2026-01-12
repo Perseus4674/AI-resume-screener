@@ -1,4 +1,4 @@
-import fitz  # PyMuPDF
+import fitz
 from docx import Document
 
 def extract_text_from_pdf(path):
