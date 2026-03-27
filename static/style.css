@@ -1,0 +1,119 @@
+/* style.css */
+
+/* Core Animations & Utilities */
+.transition-all {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+}
+
+/* Apple Style Glassmorphism Cards */
+.card {
+    background: rgba(255, 255, 255, 0.5); /* Truer frosted glass */
+    border: none;
+    border-radius: 24px; /* Apple iOS widgets */
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 10px -2px rgba(0, 0, 0, 0.02);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Dark Mode Card Overrides */
+.dark .card {
+    background: rgba(44, 44, 46, 0.5); /* Deep rich iOS dark mode card */
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4), 0 4px 10px -2px rgba(0, 0, 0, 0.15);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.08), 0 6px 16px -2px rgba(0, 0, 0, 0.04);
+}
+.dark .card:hover {
+    box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.5), 0 6px 16px -2px rgba(0, 0, 0, 0.2);
+}
+
+.glass-nav {
+    background: rgba(251, 251, 251, 0.75);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-bottom: 0.5px solid rgba(0, 0, 0, 0.03);
+}
+
+.dark .glass-nav {
+    background: rgba(28, 28, 30, 0.75);
+    border-bottom: 0.5px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Apple Classic Button */
+.btn-primary {
+    background: #007aff; /* iOS Blue */
+    color: #ffffff !important;
+    border-radius: 16px;
+    font-weight: 500;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 14px rgba(0, 122, 255, 0.25);
+}
+
+.btn-primary:hover {
+    background: #0062cc; /* Darker blue on hover */
+    transform: scale(0.98);
+    box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+}
+
+.dark .btn-primary {
+    background: #0a84ff; /* iOS Dark Mode Blue */
+    box-shadow: 0 4px 14px rgba(10, 132, 255, 0.25);
+}
+.dark .btn-primary:hover {
+    background: #007aff;
+    box-shadow: 0 2px 8px rgba(10, 132, 255, 0.3);
+}
+
+/* Custom Scrollbar - Minimal */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.25);
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Badges - Refined Apple Look */
+.badge-found {
+    background: rgba(52, 199, 89, 0.15); /* iOS Green translucent */
+    color: #248a3d;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+.dark .badge-found {
+    background: rgba(48, 209, 88, 0.2);
+    color: #30d158;
+}
+
+.badge-missing {
+    background: rgba(255, 59, 48, 0.1); /* iOS Red translucent */
+    color: #d70015;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+.dark .badge-missing {
+    background: rgba(255, 69, 58, 0.2);
+    color: #ff453a;
+}

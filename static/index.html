@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentScout AI — Intelligent Recruiting</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            bg: '#1c1c1e', // Apple iOS deep gray
+                            card: 'rgba(44, 44, 46, 0.5)',
+                            border: 'rgba(255, 255, 255, 0.1)',
+                            text: '#f2f2f7'
+                        },
+                        light: {
+                            bg: '#fbfbfb', // Warm off-white
+                            card: 'rgba(255, 255, 255, 0.5)',
+                            border: 'rgba(0, 0, 0, 0.05)',
+                            text: '#1c1c1e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="transition-colors duration-300 min-h-screen bg-light-bg dark:bg-dark-bg text-light-text dark:text-dark-text antialiased">
+
+    <!-- Navbar -->
+    <nav class="w-full px-8 py-5 glass-nav mb-8 flex justify-between items-center z-10 sticky top-0">
+        <div class="flex items-center gap-3">
+            <span class="text-3xl">🚀</span>
+            <h1 class="text-xl font-semibold tracking-tight">TalentScout AI</h1>
+        </div>
+        <button id="theme-toggle" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+            <!-- Light mode icon (Sun) -->
+            <svg id="theme-toggle-light-icon" class="hidden w-6 h-6 text-gray-700 dark:text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 4.22a1 1 0 011.415 0l.708.707a1 1 0 01-1.414 1.415l-.707-.708a1 1 0 010-1.414zm-8.44 0a1 1 0 010 1.414l-.708.707a1 1 0 11-1.414-1.415l.707-.708a1 1 0 011.414 0zM10 6a4 4 0 100 8 4 4 0 000-8zM2 10a1 1 0 011-1h1a1 1 0 110 2H3a1 1 0 01-1-1zm15 0a1 1 0 011-1h1a1 1 0 110 2h-1a1 1 0 01-1-1zm-4.93 4.93a1 1 0 011.414 0l.708.707a1 1 0 01-1.415 1.415l-.708-.707a1 1 0 010-1.415zM7.07 14.93a1 1 0 010 1.415l-.707.708a1 1 0 11-1.415-1.414l.708-.707a1 1 0 011.414 0zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1z"></path>
+            </svg>
+            <!-- Dark mode icon (Moon) -->
+            <svg id="theme-toggle-dark-icon" class="hidden w-6 h-6 text-gray-700 dark:text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+            </svg>
+        </button>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-4 gap-8 pb-24">
+        
+        <!-- Sidebar container -->
+        <aside class="lg:col-span-1 space-y-8">
+            <div class="card p-8">
+                <h2 class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-5">1. Job Criteria</h2>
+                <textarea id="jd-text" class="w-full h-40 p-4 rounded-2xl bg-black/5 dark:bg-white/5 border-none focus:ring-2 focus:ring-[#007aff] outline-none resize-none transition-all placeholder:text-gray-400 font-normal text-sm" placeholder="Paste the job description or core requirements here..."></textarea>
+            </div>
+
+            <div class="card p-8">
+                <h2 class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-5">2. Candidate Pool</h2>
+                
+                <label class="flex flex-col items-center justify-center w-full h-32 border border-dashed border-gray-300 dark:border-gray-600 rounded-2xl cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-colors group">
+                    <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                        <svg class="w-8 h-8 mb-3 text-gray-400 group-hover:text-[#007aff] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                        <p class="mb-1 text-sm text-gray-500 font-medium">Click to upload securely</p>
+                        <p class="text-xs text-gray-400">PDF, DOCX up to 10MB</p>
+                    </div>
+                    <input id="resume-upload" type="file" class="hidden" multiple accept=".pdf,.docx" />
+                </label>
+                <div id="file-list" class="mt-4 space-y-2 text-sm max-h-32 overflow-y-auto custom-scrollbar"></div>
+            </div>
+
+            <button id="analyze-btn" class="w-full btn-primary py-4 px-6 rounded-2xl flex justify-center items-center gap-2 text-base shadow-sm">
+                <span>Analyze Candidates</span>
+                <div id="loading-spinner" class="hidden w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+            </button>
+        </aside>
+
+        <!-- Dashboard container -->
+        <div class="lg:col-span-3 space-y-8">
+            
+            <!-- Default Welcome State -->
+            <div id="empty-state" class="card h-full min-h-[500px] flex flex-col items-center justify-center text-center p-12">
+                <span class="text-6xl mb-6 opacity-80">📄</span>
+                <h2 class="text-2xl font-semibold mb-3">Awaiting Candidate Data</h2>
+                <p class="text-gray-500 dark:text-gray-400 max-w-sm text-sm font-light">
+                    Upload resumes securely and define your job criteria on the left to initialize the intelligent screening engine.
+                </p>
+            </div>
+
+            <!-- Results Dash (Hidden initially) -->
+            <div id="results-dash" class="hidden space-y-8">
+                
+                <!-- Top row: Leaderboard list & Bar chart -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="card p-8 flex flex-col">
+                        <h2 class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-6">Leaderboard</h2>
+                        <div class="overflow-y-auto max-h-64 custom-scrollbar pr-3">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-gray-100 dark:border-gray-800">
+                                        <th class="pb-3 text-xs font-medium text-gray-500">Rank</th>
+                                        <th class="pb-3 text-xs font-medium text-gray-500">Candidate</th>
+                                        <th class="pb-3 text-xs font-medium text-gray-500 text-right">Match</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leaderboard-body">
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card p-8">
+                        <h2 class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-6">Fit Comparison</h2>
+                        <div class="relative w-full h-64">
+                            <canvas id="bar-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deep Dive -->
+                <div class="card p-8">
+                    <h2 class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-6">Candidate Deep Dive</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <select id="candidate-select" class="w-full p-3 rounded-xl bg-black/5 dark:bg-white/5 border-none outline-none mb-6 cursor-pointer text-sm font-medium">
+                                <!-- Options dynamically generated -->
+                            </select>
+
+                            <div class="p-6 bg-black/5 dark:bg-white/5 rounded-2xl">
+                                <h3 class="text-4xl font-light mb-6">Score: <span id="detail-score" class="font-medium text-[#007aff]">0%</span></h3>
+                                
+                                <div class="mb-5">
+                                    <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-3">Skills Found</h4>
+                                    <div id="detail-skills-found" class="flex flex-wrap gap-2"></div>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-3">Skills Missing</h4>
+                                    <div id="detail-skills-missing" class="flex flex-wrap gap-2"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-center justify-center p-6 bg-black/5 dark:bg-white/5 rounded-2xl h-full">
+                            <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-4">Skill Gap Radius</h3>
+                            <div class="relative w-full max-w-[200px] h-[200px]">
+                                <canvas id="pie-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Advice Panel -->
+                <div class="card p-8 border-l-4 border-l-[#007aff]">
+                    <div class="flex justify-between items-center mb-5">
+                        <h2 class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Smart Recommendations</h2>
+                        <button id="ask-ai-btn" class="px-5 py-2.5 bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/20 rounded-xl transition-colors text-sm font-medium flex items-center gap-2">
+                            Ask AI
+                            <div id="ai-spinner" class="hidden w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
+                        </button>
+                    </div>
+                    <div id="ai-feedback-container" class="text-sm font-light leading-relaxed text-gray-600 dark:text-gray-300">
+                        <p class="italic text-gray-400">Click "Ask AI" to generate a dynamic evaluation of the entire talent pool against your JD.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

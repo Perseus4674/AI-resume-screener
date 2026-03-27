@@ -8,3 +8,6 @@ matplotlib
 fpdf
 openai
 plotly
+fastapi
+uvicorn
+python-multipart
