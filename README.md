@@ -4,18 +4,6 @@
 
 Built around TF-IDF vectorisation and cosine similarity rather than an LLM judgement call, so the score is reproducible and explainable.
 
-<!-- SCREENSHOTS: add 2-3 here. Suggested:
-     1. The upload screen
-     2. The results dashboard with the fit score and skill breakdown
-     3. The AI feedback panel
-     Store them in a docs/ folder. -->
-
-![Results dashboard](docs/dashboard.png)
-*Job-fit score with matched and missing skills after analysing a resume.*
-
-![Skill gap](docs/skill-gap.png)
-*Skill-gap breakdown extracted via named entity recognition.*
-
 ---
 
 ## How the scoring works
